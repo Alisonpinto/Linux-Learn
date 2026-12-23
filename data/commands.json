@@ -1,14 +1,1802 @@
 [
-  { "id": "ls", "name": "ls", "description": "List directory contents", "syntax": "ls [options] [path]", "example": "ls -la /home", "category": "File & Directory", "difficulty": "Beginner" },
-  { "id": "cd", "name": "cd", "description": "Change directory", "syntax": "cd [path]", "example": "cd ~/Documents", "category": "File & Directory", "difficulty": "Beginner" },
-  { "id": "pwd", "name": "pwd", "description": "Display current directory", "syntax": "pwd", "example": "pwd", "category": "File & Directory", "difficulty": "Beginner" },
-  { "id": "mkdir", "name": "mkdir", "description": "Create directories", "syntax": "mkdir [options] directory", "example": "mkdir -p projects/linux", "category": "File Operations", "difficulty": "Beginner" },
-  { "id": "touch", "name": "touch", "description": "Create files or update timestamps", "syntax": "touch file", "example": "touch notes.txt", "category": "File Operations", "difficulty": "Beginner" },
-  { "id": "cp", "name": "cp", "description": "Copy files", "syntax": "cp [options] source destination", "example": "cp -r src/ backup/", "category": "File Operations", "difficulty": "Beginner" },
-  { "id": "mv", "name": "mv", "description": "Move or rename files", "syntax": "mv source destination", "example": "mv old.txt new.txt", "category": "File Operations", "difficulty": "Beginner" },
-  { "id": "rm", "name": "rm", "description": "Remove files", "syntax": "rm [options] file", "example": "rm -i temp.log", "category": "File Operations", "difficulty": "Intermediate" },
-  { "id": "cat", "name": "cat", "description": "Display file contents", "syntax": "cat [file]", "example": "cat /etc/hostname", "category": "File Viewing", "difficulty": "Beginner" },
-  { "id": "grep", "name": "grep", "description": "Search text", "syntax": "grep [options] pattern [file]", "example": "grep -i error /var/log/syslog", "category": "Search & Text", "difficulty": "Intermediate" },
-  { "id": "chmod", "name": "chmod", "description": "Change file permissions", "syntax": "chmod [mode] file", "example": "chmod 755 script.sh", "category": "Permissions", "difficulty": "Intermediate" },
-  { "id": "sudo", "name": "sudo", "description": "Execute commands with elevated privileges", "syntax": "sudo command", "example": "sudo apt update", "category": "User Management", "difficulty": "Intermediate" }
+  {
+    "id": "ls",
+    "name": "ls",
+    "description": "List directory contents",
+    "syntax": "ls [options] [path]",
+    "example": "ls -la /home",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "cd",
+    "name": "cd",
+    "description": "Change directory",
+    "syntax": "cd [path]",
+    "example": "cd ~/Documents",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "pwd",
+    "name": "pwd",
+    "description": "Display current working directory",
+    "syntax": "pwd",
+    "example": "pwd",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "mkdir",
+    "name": "mkdir",
+    "description": "Create directories",
+    "syntax": "mkdir [options] directory",
+    "example": "mkdir -p projects/linux",
+    "category": "File Operations",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "rmdir",
+    "name": "rmdir",
+    "description": "Remove empty directories",
+    "syntax": "rmdir [options] directory",
+    "example": "rmdir old_folder",
+    "category": "File Operations",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "touch",
+    "name": "touch",
+    "description": "Create empty files or update timestamps",
+    "syntax": "touch file",
+    "example": "touch notes.txt",
+    "category": "File Operations",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "cp",
+    "name": "cp",
+    "description": "Copy files and directories",
+    "syntax": "cp [options] source destination",
+    "example": "cp -r src/ backup/",
+    "category": "File Operations",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "mv",
+    "name": "mv",
+    "description": "Move or rename files and directories",
+    "syntax": "mv source destination",
+    "example": "mv old.txt new.txt",
+    "category": "File Operations",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "rm",
+    "name": "rm",
+    "description": "Remove files or directories",
+    "syntax": "rm [options] file",
+    "example": "rm -i temp.log",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "ln",
+    "name": "ln",
+    "description": "Create hard or symbolic links between files",
+    "syntax": "ln [options] target link_name",
+    "example": "ln -s /var/www/html web",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "tree",
+    "name": "tree",
+    "description": "Display directory structure as a tree",
+    "syntax": "tree [options] [directory]",
+    "example": "tree -L 2 /etc",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "stat",
+    "name": "stat",
+    "description": "Display detailed file or filesystem status",
+    "syntax": "stat [options] file",
+    "example": "stat notes.txt",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "file",
+    "name": "file",
+    "description": "Determine the type of a file",
+    "syntax": "file [options] filename",
+    "example": "file archive.tar.gz",
+    "category": "File Operations",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "cat",
+    "name": "cat",
+    "description": "Concatenate and display file contents",
+    "syntax": "cat [file]",
+    "example": "cat /etc/hostname",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "tac",
+    "name": "tac",
+    "description": "Display file contents in reverse line order",
+    "syntax": "tac [file]",
+    "example": "tac app.log",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "less",
+    "name": "less",
+    "description": "View file contents one screen at a time with backward navigation",
+    "syntax": "less [options] file",
+    "example": "less /var/log/syslog",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "more",
+    "name": "more",
+    "description": "View file contents one screen at a time",
+    "syntax": "more [options] file",
+    "example": "more README.md",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "head",
+    "name": "head",
+    "description": "Output the first part of files",
+    "syntax": "head [options] file",
+    "example": "head -n 20 data.csv",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "tail",
+    "name": "tail",
+    "description": "Output the last part of files",
+    "syntax": "tail [options] file",
+    "example": "tail -f /var/log/nginx/error.log",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "nl",
+    "name": "nl",
+    "description": "Number lines of files",
+    "syntax": "nl [options] file",
+    "example": "nl script.sh",
+    "category": "File Viewing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "nano",
+    "name": "nano",
+    "description": "Simple command-line text editor",
+    "syntax": "nano [file]",
+    "example": "nano config.conf",
+    "category": "Text Editing",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "vim",
+    "name": "vim",
+    "description": "Powerful modal command-line text editor",
+    "syntax": "vim [file]",
+    "example": "vim /etc/hosts",
+    "category": "Text Editing",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "grep",
+    "name": "grep",
+    "description": "Search text using patterns",
+    "syntax": "grep [options] pattern [file]",
+    "example": "grep -i error /var/log/syslog",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "find",
+    "name": "find",
+    "description": "Search for files in a directory hierarchy",
+    "syntax": "find [path] [expression]",
+    "example": "find /home -name '*.txt'",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "locate",
+    "name": "locate",
+    "description": "Find files quickly by name using a database",
+    "syntax": "locate [options] pattern",
+    "example": "locate nginx.conf",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "which",
+    "name": "which",
+    "description": "Locate the executable file of a command",
+    "syntax": "which command",
+    "example": "which python3",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "whereis",
+    "name": "whereis",
+    "description": "Locate binary, source, and manual page files for a command",
+    "syntax": "whereis [options] command",
+    "example": "whereis bash",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "sed",
+    "name": "sed",
+    "description": "Stream editor for filtering and transforming text",
+    "syntax": "sed [options] script [file]",
+    "example": "sed -i 's/foo/bar/g' file.txt",
+    "category": "Search & Text",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "awk",
+    "name": "awk",
+    "description": "Pattern scanning and text processing language",
+    "syntax": "awk 'pattern {action}' [file]",
+    "example": "awk '{print $1}' /etc/passwd",
+    "category": "Search & Text",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "cut",
+    "name": "cut",
+    "description": "Remove sections from each line of files",
+    "syntax": "cut [options] [file]",
+    "example": "cut -d':' -f1 /etc/passwd",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "sort",
+    "name": "sort",
+    "description": "Sort lines of text files",
+    "syntax": "sort [options] [file]",
+    "example": "sort -nr numbers.txt",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "uniq",
+    "name": "uniq",
+    "description": "Report or omit repeated lines",
+    "syntax": "uniq [options] [input]",
+    "example": "sort file.txt | uniq -c",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "wc",
+    "name": "wc",
+    "description": "Count lines, words, and bytes in files",
+    "syntax": "wc [options] [file]",
+    "example": "wc -l access.log",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "tr",
+    "name": "tr",
+    "description": "Translate or delete characters",
+    "syntax": "tr [options] set1 [set2]",
+    "example": "echo 'hello' | tr 'a-z' 'A-Z'",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "diff",
+    "name": "diff",
+    "description": "Compare files line by line",
+    "syntax": "diff [options] file1 file2",
+    "example": "diff -u old.conf new.conf",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "cmp",
+    "name": "cmp",
+    "description": "Compare two files byte by byte",
+    "syntax": "cmp [options] file1 file2",
+    "example": "cmp file1.bin file2.bin",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "tee",
+    "name": "tee",
+    "description": "Read from standard input and write to standard output and files",
+    "syntax": "command | tee [options] file",
+    "example": "ls -la | tee output.txt",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "xargs",
+    "name": "xargs",
+    "description": "Build and execute command lines from standard input",
+    "syntax": "command | xargs [options] command",
+    "example": "find . -name '*.tmp' | xargs rm",
+    "category": "Search & Text",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "chmod",
+    "name": "chmod",
+    "description": "Change file permissions",
+    "syntax": "chmod [mode] file",
+    "example": "chmod 755 script.sh",
+    "category": "Permissions",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "chown",
+    "name": "chown",
+    "description": "Change file owner and group",
+    "syntax": "chown [options] owner[:group] file",
+    "example": "chown www-data:www-data index.html",
+    "category": "Permissions",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "chgrp",
+    "name": "chgrp",
+    "description": "Change group ownership of files",
+    "syntax": "chgrp [options] group file",
+    "example": "chgrp developers project/",
+    "category": "Permissions",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "umask",
+    "name": "umask",
+    "description": "Set default file creation permissions mask",
+    "syntax": "umask [mode]",
+    "example": "umask 022",
+    "category": "Permissions",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "sudo",
+    "name": "sudo",
+    "description": "Execute commands with elevated privileges",
+    "syntax": "sudo command",
+    "example": "sudo apt update",
+    "category": "User Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "su",
+    "name": "su",
+    "description": "Switch user or become superuser",
+    "syntax": "su [options] [username]",
+    "example": "su - alice",
+    "category": "User Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "whoami",
+    "name": "whoami",
+    "description": "Display the current logged-in username",
+    "syntax": "whoami",
+    "example": "whoami",
+    "category": "User Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "who",
+    "name": "who",
+    "description": "Show who is currently logged in",
+    "syntax": "who [options]",
+    "example": "who -a",
+    "category": "User Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "w",
+    "name": "w",
+    "description": "Show who is logged on and what they are doing",
+    "syntax": "w [options] [user]",
+    "example": "w",
+    "category": "User Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "id",
+    "name": "id",
+    "description": "Print real and effective user and group IDs",
+    "syntax": "id [username]",
+    "example": "id root",
+    "category": "User Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "useradd",
+    "name": "useradd",
+    "description": "Create a new user account",
+    "syntax": "useradd [options] username",
+    "example": "sudo useradd -m john",
+    "category": "User Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "usermod",
+    "name": "usermod",
+    "description": "Modify an existing user account",
+    "syntax": "usermod [options] username",
+    "example": "sudo usermod -aG sudo john",
+    "category": "User Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "userdel",
+    "name": "userdel",
+    "description": "Delete a user account and related files",
+    "syntax": "userdel [options] username",
+    "example": "sudo userdel -r john",
+    "category": "User Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "groupadd",
+    "name": "groupadd",
+    "description": "Create a new group",
+    "syntax": "groupadd [options] groupname",
+    "example": "sudo groupadd devops",
+    "category": "User Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "passwd",
+    "name": "passwd",
+    "description": "Change user password",
+    "syntax": "passwd [options] [username]",
+    "example": "sudo passwd john",
+    "category": "User Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "ps",
+    "name": "ps",
+    "description": "Report a snapshot of current processes",
+    "syntax": "ps [options]",
+    "example": "ps aux",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "top",
+    "name": "top",
+    "description": "Display real-time Linux processes and resource usage",
+    "syntax": "top [options]",
+    "example": "top -u www-data",
+    "category": "Process Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "htop",
+    "name": "htop",
+    "description": "Interactive process viewer and system monitor",
+    "syntax": "htop [options]",
+    "example": "htop",
+    "category": "Process Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "kill",
+    "name": "kill",
+    "description": "Send a signal to terminate a process by PID",
+    "syntax": "kill [signal] PID",
+    "example": "kill -9 1234",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "killall",
+    "name": "killall",
+    "description": "Kill processes by name",
+    "syntax": "killall [options] name",
+    "example": "killall firefox",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "pkill",
+    "name": "pkill",
+    "description": "Send signals to processes based on name or attributes",
+    "syntax": "pkill [options] pattern",
+    "example": "pkill -f python_script.py",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "bg",
+    "name": "bg",
+    "description": "Resume suspended jobs in the background",
+    "syntax": "bg [job_id]",
+    "example": "bg %1",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "fg",
+    "name": "fg",
+    "description": "Bring a background job to the foreground",
+    "syntax": "fg [job_id]",
+    "example": "fg %1",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "jobs",
+    "name": "jobs",
+    "description": "List active jobs in the current shell",
+    "syntax": "jobs [options]",
+    "example": "jobs -l",
+    "category": "Process Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "nohup",
+    "name": "nohup",
+    "description": "Run a command immune to hangups after logout",
+    "syntax": "nohup command &",
+    "example": "nohup ./server.sh &",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "df",
+    "name": "df",
+    "description": "Report filesystem disk space usage",
+    "syntax": "df [options]",
+    "example": "df -h",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "du",
+    "name": "du",
+    "description": "Estimate file and directory space usage",
+    "syntax": "du [options] [path]",
+    "example": "du -sh /var/log/*",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "free",
+    "name": "free",
+    "description": "Display amount of free and used memory",
+    "syntax": "free [options]",
+    "example": "free -m",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "uname",
+    "name": "uname",
+    "description": "Print system and kernel information",
+    "syntax": "uname [options]",
+    "example": "uname -a",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "uptime",
+    "name": "uptime",
+    "description": "Tell how long the system has been running",
+    "syntax": "uptime [options]",
+    "example": "uptime -p",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "hostname",
+    "name": "hostname",
+    "description": "Show or set the system's host name",
+    "syntax": "hostname [options]",
+    "example": "hostname -I",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "lsblk",
+    "name": "lsblk",
+    "description": "List information about block devices",
+    "syntax": "lsblk [options]",
+    "example": "lsblk -f",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "mount",
+    "name": "mount",
+    "description": "Mount a filesystem",
+    "syntax": "mount [options] device dir",
+    "example": "sudo mount /dev/sdb1 /mnt/usb",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "umount",
+    "name": "umount",
+    "description": "Unmount a filesystem",
+    "syntax": "umount [options] dir",
+    "example": "sudo umount /mnt/usb",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "fdisk",
+    "name": "fdisk",
+    "description": "Manipulate disk partition tables",
+    "syntax": "fdisk [options] device",
+    "example": "sudo fdisk -l",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "dmesg",
+    "name": "dmesg",
+    "description": "Print or control the kernel ring buffer messages",
+    "syntax": "dmesg [options]",
+    "example": "dmesg | tail -n 20",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "lscpu",
+    "name": "lscpu",
+    "description": "Display information about the CPU architecture",
+    "syntax": "lscpu",
+    "example": "lscpu",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "systemctl",
+    "name": "systemctl",
+    "description": "Control the systemd system and service manager",
+    "syntax": "systemctl [command] [service]",
+    "example": "sudo systemctl restart nginx",
+    "category": "System Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "journalctl",
+    "name": "journalctl",
+    "description": "Query the systemd journal logs",
+    "syntax": "journalctl [options]",
+    "example": "journalctl -u ssh -f",
+    "category": "System Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "crontab",
+    "name": "crontab",
+    "description": "Schedule periodic background jobs",
+    "syntax": "crontab [options]",
+    "example": "crontab -e",
+    "category": "System Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "reboot",
+    "name": "reboot",
+    "description": "Restart the system",
+    "syntax": "reboot [options]",
+    "example": "sudo reboot",
+    "category": "System Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "shutdown",
+    "name": "shutdown",
+    "description": "Halt, power-off, or reboot the machine",
+    "syntax": "shutdown [options] [time]",
+    "example": "sudo shutdown -h now",
+    "category": "System Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "ping",
+    "name": "ping",
+    "description": "Send ICMP echo requests to test network connectivity",
+    "syntax": "ping [options] destination",
+    "example": "ping -c 4 google.com",
+    "category": "Networking",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "ip",
+    "name": "ip",
+    "description": "Show or manipulate routing, network devices, and interfaces",
+    "syntax": "ip [options] object command",
+    "example": "ip addr show",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "ss",
+    "name": "ss",
+    "description": "Display socket statistics and open ports",
+    "syntax": "ss [options]",
+    "example": "ss -tuln",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "netstat",
+    "name": "netstat",
+    "description": "Print network connections, routing tables, and interface stats",
+    "syntax": "netstat [options]",
+    "example": "netstat -tulnp",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "curl",
+    "name": "curl",
+    "description": "Transfer data from or to a server using URLs",
+    "syntax": "curl [options] URL",
+    "example": "curl -I https://example.com",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "wget",
+    "name": "wget",
+    "description": "Non-interactive network file downloader",
+    "syntax": "wget [options] URL",
+    "example": "wget https://example.com/file.zip",
+    "category": "Networking",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "ssh",
+    "name": "ssh",
+    "description": "Securely connect to a remote machine",
+    "syntax": "ssh [options] user@host",
+    "example": "ssh ubuntu@192.168.1.10",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "scp",
+    "name": "scp",
+    "description": "Securely copy files between hosts over SSH",
+    "syntax": "scp [options] source destination",
+    "example": "scp file.txt user@host:/tmp/",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "rsync",
+    "name": "rsync",
+    "description": "Fast and versatile file copying and synchronization tool",
+    "syntax": "rsync [options] source destination",
+    "example": "rsync -avz src/ user@host:/backup/",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "dig",
+    "name": "dig",
+    "description": "Query DNS name servers for domain information",
+    "syntax": "dig [options] domain",
+    "example": "dig google.com +short",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "traceroute",
+    "name": "traceroute",
+    "description": "Print the route packets take to a network host",
+    "syntax": "traceroute [options] host",
+    "example": "traceroute example.com",
+    "category": "Networking",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "tar",
+    "name": "tar",
+    "description": "Archive and extract files",
+    "syntax": "tar [options] archive [files]",
+    "example": "tar -czvf backup.tar.gz folder/",
+    "category": "Compression & Archive",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "zip",
+    "name": "zip",
+    "description": "Package and compress files into a zip archive",
+    "syntax": "zip [options] zipfile files",
+    "example": "zip -r archive.zip project/",
+    "category": "Compression & Archive",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "unzip",
+    "name": "unzip",
+    "description": "Extract compressed files from a zip archive",
+    "syntax": "unzip [options] zipfile",
+    "example": "unzip archive.zip -d dest/",
+    "category": "Compression & Archive",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "gzip",
+    "name": "gzip",
+    "description": "Compress or expand files using Gzip",
+    "syntax": "gzip [options] file",
+    "example": "gzip -k app.log",
+    "category": "Compression & Archive",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "apt",
+    "name": "apt",
+    "description": "Package manager for Debian and Ubuntu systems",
+    "syntax": "apt [command] [package]",
+    "example": "sudo apt install git",
+    "category": "Package Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "echo",
+    "name": "echo",
+    "description": "Display a line of text or variable value",
+    "syntax": "echo [options] [string]",
+    "example": "echo $PATH",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "history",
+    "name": "history",
+    "description": "Display the command history list",
+    "syntax": "history [n]",
+    "example": "history 20",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "alias",
+    "name": "alias",
+    "description": "Create shortcuts for long commands",
+    "syntax": "alias name='command'",
+    "example": "alias ll='ls -la'",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "man",
+    "name": "man",
+    "description": "Display the manual page for a command",
+    "syntax": "man [command]",
+    "example": "man grep",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "apropos",
+    "name": "apropos",
+    "description": "Search manual page names and descriptions",
+    "syntax": "apropos keyword",
+    "example": "apropos partition",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "whatis",
+    "name": "whatis",
+    "description": "Display one-line manual page descriptions",
+    "syntax": "whatis command",
+    "example": "whatis grep",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "info",
+    "name": "info",
+    "description": "Read GNU Info documentation pages",
+    "syntax": "info [command]",
+    "example": "info coreutils",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "help",
+    "name": "help",
+    "description": "Display information about shell built-in commands",
+    "syntax": "help [pattern]",
+    "example": "help cd",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "type",
+    "name": "type",
+    "description": "Describe how a command name is interpreted by the shell",
+    "syntax": "type command",
+    "example": "type ls",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "unalias",
+    "name": "unalias",
+    "description": "Remove defined command aliases",
+    "syntax": "unalias [options] name",
+    "example": "unalias ll",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "export",
+    "name": "export",
+    "description": "Set an environment variable for child processes",
+    "syntax": "export VAR=value",
+    "example": "export PATH=$PATH:/opt/bin",
+    "category": "Shell & Misc",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "env",
+    "name": "env",
+    "description": "Display environment variables or run a command in a modified environment",
+    "syntax": "env [options] [command]",
+    "example": "env",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "printenv",
+    "name": "printenv",
+    "description": "Print all or specific environment variables",
+    "syntax": "printenv [variable]",
+    "example": "printenv HOME",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "set",
+    "name": "set",
+    "description": "Set or unset values of shell options and positional parameters",
+    "syntax": "set [options]",
+    "example": "set -e",
+    "category": "Shell & Misc",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "unset",
+    "name": "unset",
+    "description": "Remove shell variables or functions",
+    "syntax": "unset name",
+    "example": "unset MY_VAR",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "source",
+    "name": "source",
+    "description": "Execute commands from a file in the current shell",
+    "syntax": "source filename",
+    "example": "source ~/.bashrc",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "read",
+    "name": "read",
+    "description": "Read a line from standard input into a variable",
+    "syntax": "read [options] variable",
+    "example": "read -p 'Name: ' user",
+    "category": "Shell & Misc",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "printf",
+    "name": "printf",
+    "description": "Format and print data to standard output",
+    "syntax": "printf format [arguments]",
+    "example": "printf 'Count: %d\\n' 5",
+    "category": "Shell & Misc",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "seq",
+    "name": "seq",
+    "description": "Print a sequence of numbers",
+    "syntax": "seq [first [increment]] last",
+    "example": "seq 1 2 10",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "yes",
+    "name": "yes",
+    "description": "Output a string repeatedly until killed",
+    "syntax": "yes [string]",
+    "example": "yes y | head -n 5",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "sleep",
+    "name": "sleep",
+    "description": "Delay for a specified amount of time",
+    "syntax": "sleep number[suffix]",
+    "example": "sleep 5s",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "watch",
+    "name": "watch",
+    "description": "Execute a program periodically and show output fullscreen",
+    "syntax": "watch [options] command",
+    "example": "watch -n 2 df -h",
+    "category": "System Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "time",
+    "name": "time",
+    "description": "Measure execution time of a command",
+    "syntax": "time command",
+    "example": "time find / -name '*.log'",
+    "category": "Process Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "clear",
+    "name": "clear",
+    "description": "Clear the terminal screen",
+    "syntax": "clear",
+    "example": "clear",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "reset",
+    "name": "reset",
+    "description": "Reinitialize the terminal state",
+    "syntax": "reset",
+    "example": "reset",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "date",
+    "name": "date",
+    "description": "Print or set the system date and time",
+    "syntax": "date [options] [+format]",
+    "example": "date '+%Y-%m-%d %H:%M:%S'",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "cal",
+    "name": "cal",
+    "description": "Display a calendar in the terminal",
+    "syntax": "cal [options] [month] [year]",
+    "example": "cal 2026",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "bc",
+    "name": "bc",
+    "description": "An arbitrary precision calculator language",
+    "syntax": "bc [options]",
+    "example": "echo 'scale=2; 10/3' | bc",
+    "category": "Shell & Misc",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "expr",
+    "name": "expr",
+    "description": "Evaluate arithmetic and string expressions",
+    "syntax": "expr expression",
+    "example": "expr 5 + 3",
+    "category": "Shell & Misc",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "basename",
+    "name": "basename",
+    "description": "Strip directory and suffix from filenames",
+    "syntax": "basename name [suffix]",
+    "example": "basename /usr/bin/python3",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "dirname",
+    "name": "dirname",
+    "description": "Strip last component from a file path",
+    "syntax": "dirname name",
+    "example": "dirname /var/log/syslog",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "realpath",
+    "name": "realpath",
+    "description": "Print the resolved absolute path of a file",
+    "syntax": "realpath [options] file",
+    "example": "realpath ./script.sh",
+    "category": "File & Directory",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "readlink",
+    "name": "readlink",
+    "description": "Print resolved symbolic links or canonical file names",
+    "syntax": "readlink [options] file",
+    "example": "readlink -f /bin/sh",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "mktemp",
+    "name": "mktemp",
+    "description": "Create a temporary file or directory safely",
+    "syntax": "mktemp [options]",
+    "example": "mktemp -d",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "shred",
+    "name": "shred",
+    "description": "Overwrite a file repeatedly to hide its contents",
+    "syntax": "shred [options] file",
+    "example": "shred -u secret.txt",
+    "category": "Security",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "install",
+    "name": "install",
+    "description": "Copy files and set attributes/permissions simultaneously",
+    "syntax": "install [options] source dest",
+    "example": "install -m 755 app /usr/local/bin/",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "dd",
+    "name": "dd",
+    "description": "Convert and copy raw files or disk images",
+    "syntax": "dd if=source of=dest [options]",
+    "example": "dd if=/dev/zero of=test.img bs=1M count=10",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "split",
+    "name": "split",
+    "description": "Split a file into smaller pieces",
+    "syntax": "split [options] file [prefix]",
+    "example": "split -l 1000 large.log part_",
+    "category": "File Operations",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "csplit",
+    "name": "csplit",
+    "description": "Split a file into sections determined by context lines",
+    "syntax": "csplit [options] file pattern",
+    "example": "csplit report.txt '/Section/' '{*}'",
+    "category": "File Operations",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "paste",
+    "name": "paste",
+    "description": "Merge lines of files horizontally",
+    "syntax": "paste [options] file1 file2",
+    "example": "paste -d',' names.txt scores.txt",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "join",
+    "name": "join",
+    "description": "Join lines of two files on a common field",
+    "syntax": "join [options] file1 file2",
+    "example": "join file1.txt file2.txt",
+    "category": "Search & Text",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "comm",
+    "name": "comm",
+    "description": "Compare two sorted files line by line",
+    "syntax": "comm [options] file1 file2",
+    "example": "comm -12 a.txt b.txt",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "rev",
+    "name": "rev",
+    "description": "Reverse lines characterwise",
+    "syntax": "rev [file]",
+    "example": "echo 'linux' | rev",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "fold",
+    "name": "fold",
+    "description": "Wrap each input line to fit in specified width",
+    "syntax": "fold [options] [file]",
+    "example": "fold -w 80 long.txt",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "fmt",
+    "name": "fmt",
+    "description": "Simple optimal text formatter",
+    "syntax": "fmt [options] [file]",
+    "example": "fmt -w 72 draft.txt",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "column",
+    "name": "column",
+    "description": "Format lists into aligned columns or tables",
+    "syntax": "column [options] [file]",
+    "example": "mount | column -t",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "expand",
+    "name": "expand",
+    "description": "Convert tabs to spaces",
+    "syntax": "expand [options] [file]",
+    "example": "expand -t 4 code.py",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "unexpand",
+    "name": "unexpand",
+    "description": "Convert spaces to tabs",
+    "syntax": "unexpand [options] [file]",
+    "example": "unexpand -a code.py",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "strings",
+    "name": "strings",
+    "description": "Print sequences of printable characters in binary files",
+    "syntax": "strings [options] file",
+    "example": "strings /bin/ls | head",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "xxd",
+    "name": "xxd",
+    "description": "Make a hexdump or reverse it",
+    "syntax": "xxd [options] file",
+    "example": "xxd -l 64 image.png",
+    "category": "File Viewing",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "hexdump",
+    "name": "hexdump",
+    "description": "Display file contents in hexadecimal, decimal, or octal",
+    "syntax": "hexdump [options] file",
+    "example": "hexdump -C file.bin",
+    "category": "File Viewing",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "od",
+    "name": "od",
+    "description": "Dump files in octal and other formats",
+    "syntax": "od [options] file",
+    "example": "od -x file.bin",
+    "category": "File Viewing",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "jq",
+    "name": "jq",
+    "description": "Command-line JSON processor",
+    "syntax": "jq [options] filter [file]",
+    "example": "cat data.json | jq '.items[]'",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "egrep",
+    "name": "egrep",
+    "description": "Search text using extended regular expressions",
+    "syntax": "egrep [options] pattern [file]",
+    "example": "egrep 'error|warn' app.log",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "fgrep",
+    "name": "fgrep",
+    "description": "Search text for fixed literal strings",
+    "syntax": "fgrep [options] string [file]",
+    "example": "fgrep '192.168.1.1' access.log",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "rg",
+    "name": "rg",
+    "description": "Ripgrep fast recursive regex search tool",
+    "syntax": "rg [options] pattern [path]",
+    "example": "rg 'TODO' src/",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "fd",
+    "name": "fd",
+    "description": "Simple and fast alternative to find",
+    "syntax": "fd [options] pattern [path]",
+    "example": "fd -e md",
+    "category": "Search & Text",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "updatedb",
+    "name": "updatedb",
+    "description": "Update the database used by the locate command",
+    "syntax": "updatedb [options]",
+    "example": "sudo updatedb",
+    "category": "Search & Text",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "pushd",
+    "name": "pushd",
+    "description": "Add a directory to the stack and change to it",
+    "syntax": "pushd directory",
+    "example": "pushd /var/log",
+    "category": "File & Directory",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "popd",
+    "name": "popd",
+    "description": "Remove the top directory from the stack and cd to it",
+    "syntax": "popd",
+    "example": "popd",
+    "category": "File & Directory",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "dirs",
+    "name": "dirs",
+    "description": "Display the list of currently remembered directories",
+    "syntax": "dirs [options]",
+    "example": "dirs -v",
+    "category": "File & Directory",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "shopt",
+    "name": "shopt",
+    "description": "Set and unset Bash shell optional behavior",
+    "syntax": "shopt [options] [optname]",
+    "example": "shopt -s globstar",
+    "category": "Shell & Misc",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "trap",
+    "name": "trap",
+    "description": "Catch signals and execute commands in shell scripts",
+    "syntax": "trap 'commands' signals",
+    "example": "trap 'rm -f /tmp/lock' EXIT",
+    "category": "Shell & Misc",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "eval",
+    "name": "eval",
+    "description": "Construct and execute a command from arguments",
+    "syntax": "eval [arguments]",
+    "example": "eval $CMD",
+    "category": "Shell & Misc",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "exec",
+    "name": "exec",
+    "description": "Replace the current shell process with a command",
+    "syntax": "exec command",
+    "example": "exec /bin/zsh",
+    "category": "Shell & Misc",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "wait",
+    "name": "wait",
+    "description": "Wait for background processes to complete",
+    "syntax": "wait [PID]",
+    "example": "wait $!",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "screen",
+    "name": "screen",
+    "description": "Terminal multiplexer to manage persistent shell sessions",
+    "syntax": "screen [options]",
+    "example": "screen -S mysession",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "tmux",
+    "name": "tmux",
+    "description": "Modern terminal multiplexer for panes and sessions",
+    "syntax": "tmux [command]",
+    "example": "tmux new -s work",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "disown",
+    "name": "disown",
+    "description": "Remove jobs from the current shell job table",
+    "syntax": "disown [options] [job_id]",
+    "example": "disown -h %1",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "nice",
+    "name": "nice",
+    "description": "Run a program with modified scheduling priority",
+    "syntax": "nice -n priority command",
+    "example": "nice -n 10 tar -czf b.tar.gz dir/",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "renice",
+    "name": "renice",
+    "description": "Alter priority of running processes",
+    "syntax": "renice priority -p PID",
+    "example": "sudo renice -n -5 -p 1234",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "pgrep",
+    "name": "pgrep",
+    "description": "Look up PIDs of processes based on name",
+    "syntax": "pgrep [options] pattern",
+    "example": "pgrep -a nginx",
+    "category": "Process Management",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "pidof",
+    "name": "pidof",
+    "description": "Find the process ID of a running program",
+    "syntax": "pidof [options] program",
+    "example": "pidof sshd",
+    "category": "Process Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "pstree",
+    "name": "pstree",
+    "description": "Display a tree of running processes",
+    "syntax": "pstree [options]",
+    "example": "pstree -p",
+    "category": "Process Management",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "lsof",
+    "name": "lsof",
+    "description": "List open files and the processes using them",
+    "syntax": "lsof [options]",
+    "example": "lsof -i :80",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "fuser",
+    "name": "fuser",
+    "description": "Identify processes using files or sockets",
+    "syntax": "fuser [options] name",
+    "example": "fuser -v /var/log/syslog",
+    "category": "Process Management",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "strace",
+    "name": "strace",
+    "description": "Trace system calls and signals of a process",
+    "syntax": "strace [options] command",
+    "example": "strace -p 1234",
+    "category": "Debugging",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "ltrace",
+    "name": "ltrace",
+    "description": "Trace library calls of a dynamically linked program",
+    "syntax": "ltrace [options] command",
+    "example": "ltrace ls",
+    "category": "Debugging",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "ulimit",
+    "name": "ulimit",
+    "description": "Get and set user resource limits for processes",
+    "syntax": "ulimit [options] [limit]",
+    "example": "ulimit -n 4096",
+    "category": "System Management",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "vmstat",
+    "name": "vmstat",
+    "description": "Report virtual memory, CPU, and I/O statistics",
+    "syntax": "vmstat [delay [count]]",
+    "example": "vmstat 1 5",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "iostat",
+    "name": "iostat",
+    "description": "Report CPU and input/output statistics for devices",
+    "syntax": "iostat [options]",
+    "example": "iostat -xz 1",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "mpstat",
+    "name": "mpstat",
+    "description": "Report processor-related statistics",
+    "syntax": "mpstat [options]",
+    "example": "mpstat -P ALL 1",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "sar",
+    "name": "sar",
+    "description": "Collect and report system activity information",
+    "syntax": "sar [options]",
+    "example": "sar -u 1 5",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "iotop",
+    "name": "iotop",
+    "description": "Monitor real-time disk I/O usage by process",
+    "syntax": "iotop [options]",
+    "example": "sudo iotop -o",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "lsusb",
+    "name": "lsusb",
+    "description": "List USB devices connected to the system",
+    "syntax": "lsusb [options]",
+    "example": "lsusb -v",
+    "category": "Hardware",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "lspci",
+    "name": "lspci",
+    "description": "List all PCI devices",
+    "syntax": "lspci [options]",
+    "example": "lspci -nn",
+    "category": "Hardware",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "lshw",
+    "name": "lshw",
+    "description": "List detailed hardware configuration",
+    "syntax": "lshw [options]",
+    "example": "sudo lshw -short",
+    "category": "Hardware",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "dmidecode",
+    "name": "dmidecode",
+    "description": "Dump DMI/SMBIOS table hardware details",
+    "syntax": "dmidecode [options]",
+    "example": "sudo dmidecode -t memory",
+    "category": "Hardware",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "hdparm",
+    "name": "hdparm",
+    "description": "Get or set SATA/IDE hard disk parameters",
+    "syntax": "hdparm [options] device",
+    "example": "sudo hdparm -tT /dev/sda",
+    "category": "Hardware",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "smartctl",
+    "name": "smartctl",
+    "description": "Control and monitor SMART disk health",
+    "syntax": "smartctl [options] device",
+    "example": "sudo smartctl -H /dev/sda",
+    "category": "Hardware",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "lsmod",
+    "name": "lsmod",
+    "description": "Show the status of loaded Linux kernel modules",
+    "syntax": "lsmod",
+    "example": "lsmod | grep nvidia",
+    "category": "Kernel",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "modprobe",
+    "name": "modprobe",
+    "description": "Add or remove modules from the Linux kernel",
+    "syntax": "modprobe [options] module",
+    "example": "sudo modprobe vfat",
+    "category": "Kernel",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "insmod",
+    "name": "insmod",
+    "description": "Insert a module into the Linux kernel",
+    "syntax": "insmod module.ko",
+    "example": "sudo insmod mymod.ko",
+    "category": "Kernel",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "rmmod",
+    "name": "rmmod",
+    "description": "Remove a loaded module from the Linux kernel",
+    "syntax": "rmmod module",
+    "example": "sudo rmmod vfat",
+    "category": "Kernel",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "modinfo",
+    "name": "modinfo",
+    "description": "Show information about a Linux kernel module",
+    "syntax": "modinfo module",
+    "example": "modinfo ext4",
+    "category": "Kernel",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "sysctl",
+    "name": "sysctl",
+    "description": "Configure kernel parameters at runtime",
+    "syntax": "sysctl [options] variable",
+    "example": "sudo sysctl -w net.ipv4.ip_forward=1",
+    "category": "Kernel",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "blkid",
+    "name": "blkid",
+    "description": "Locate and print block device attributes and UUIDs",
+    "syntax": "blkid [options]",
+    "example": "sudo blkid",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "mkfs",
+    "name": "mkfs",
+    "description": "Build a Linux filesystem on a partition",
+    "syntax": "mkfs [options] device",
+    "example": "sudo mkfs.ext4 /dev/sdb1",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "fsck",
+    "name": "fsck",
+    "description": "Check and repair a Linux filesystem",
+    "syntax": "fsck [options] device",
+    "example": "sudo fsck -y /dev/sdb1",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "parted",
+    "name": "parted",
+    "description": "Create and manipulate disk partitions",
+    "syntax": "parted [options] device",
+    "example": "sudo parted -l",
+    "category": "System Info & Disk",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "swapon",
+    "name": "swapon",
+    "description": "Enable devices and files for paging and swapping",
+    "syntax": "swapon [options] [device]",
+    "example": "swapon --show",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "swapoff",
+    "name": "swapoff",
+    "description": "Disable devices and files for paging and swapping",
+    "syntax": "swapoff [options] [device]",
+    "example": "sudo swapoff -a",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "findmnt",
+    "name": "findmnt",
+    "description": "List mounted filesystems in a tree format",
+    "syntax": "findmnt [options]",
+    "example": "findmnt -t ext4",
+    "category": "System Info & Disk",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "ncdu",
+    "name": "ncdu",
+    "description": "Interactive NCurses disk usage analyzer",
+    "syntax": "ncdu [options] [dir]",
+    "example": "ncdu /var",
+    "category": "System Info & Disk",
+    "difficulty": "Beginner"
+  }
 ]
