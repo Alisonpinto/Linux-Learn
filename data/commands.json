@@ -1,1 +1,14 @@
-[]
+[
+  { "id": "ls", "name": "ls", "description": "List directory contents", "syntax": "ls [options] [path]", "example": "ls -la /home" },
+  { "id": "cd", "name": "cd", "description": "Change directory", "syntax": "cd [path]", "example": "cd ~/Documents" },
+  { "id": "pwd", "name": "pwd", "description": "Display current directory", "syntax": "pwd", "example": "pwd" },
+  { "id": "mkdir", "name": "mkdir", "description": "Create directories", "syntax": "mkdir [options] directory", "example": "mkdir -p projects/linux" },
+  { "id": "touch", "name": "touch", "description": "Create files or update timestamps", "syntax": "touch file", "example": "touch notes.txt" },
+  { "id": "cp", "name": "cp", "description": "Copy files", "syntax": "cp [options] source destination", "example": "cp -r src/ backup/" },
+  { "id": "mv", "name": "mv", "description": "Move or rename files", "syntax": "mv source destination", "example": "mv old.txt new.txt" },
+  { "id": "rm", "name": "rm", "description": "Remove files", "syntax": "rm [options] file", "example": "rm -i temp.log" },
+  { "id": "cat", "name": "cat", "description": "Display file contents", "syntax": "cat [file]", "example": "cat /etc/hostname" },
+  { "id": "grep", "name": "grep", "description": "Search text", "syntax": "grep [options] pattern [file]", "example": "grep -i error /var/log/syslog" },
+  { "id": "chmod", "name": "chmod", "description": "Change file permissions", "syntax": "chmod [mode] file", "example": "chmod 755 script.sh" },
+  { "id": "sudo", "name": "sudo", "description": "Execute commands with elevated privileges", "syntax": "sudo command", "example": "sudo apt update" }
+]

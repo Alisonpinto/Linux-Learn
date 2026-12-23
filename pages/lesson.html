@@ -4,8 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lesson | LinuxLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
-  <main><h1>Lesson</h1></main>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="../index.html" aria-label="LinuxLearn home">
+        <span class="brand__mark" aria-hidden="true">&gt;_</span><span>LinuxLearn</span>
+      </a>
+      <div class="nav__panel" id="nav-panel">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="../index.html" data-nav="home">Home</a></li>
+          <li><a class="nav__link" href="courses.html" data-nav="learn" aria-current="page">Learn</a></li>
+          <li><a class="nav__link" href="commands.html" data-nav="commands">Commands</a></li>
+          <li><a class="nav__link" href="terminal.html" data-nav="challenges">Challenges</a></li>
+          <li><a class="nav__link" href="about.html" data-nav="about">About</a></li>
+        </ul>
+        <div class="nav__search-mobile"><button class="btn btn--ghost" type="button" data-search-open>Search</button></div>
+        <a class="btn btn--ghost nav__github-mobile" href="https://github.com/Alisonpinto/Linux-Learn" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="nav__actions">
+        <button class="icon-btn nav__search-desktop" type="button" data-search-open aria-label="Search (press /)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a class="btn btn--ghost btn--sm nav__github-desktop" href="https://github.com/Alisonpinto/Linux-Learn" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu" data-nav-toggle>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="course-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Lesson</span></li></ol></nav>
+        <h1>Lesson</h1>
+        <p class="lead">Lesson content will be shown here once courses are written.</p>
+        <div class="notice">This section is planned and not yet built. It will appear here in a future update.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__bottom">
+      <span>Released under the MIT License.</span>
+      <a href="https://github.com/Alisonpinto/Linux-Learn" target="_blank" rel="noopener">github.com/Alisonpinto/Linux-Learn</a>
+    </div>
+  </footer>
+
+  <div class="search" id="search" role="dialog" aria-modal="true" aria-labelledby="search-label" hidden>
+    <div class="search__dialog">
+      <div class="search__input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" id="search-label" for="search-input">Search commands and courses</label>
+        <input class="search__input" id="search-input" type="search" placeholder="Search commands, courses, domains..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <span class="search__esc">ESC</span>
+      </div>
+      <ul class="search__results" id="search-results" role="listbox" aria-label="Search results"></ul>
+      <div class="search__hint" aria-hidden="true"><span>Up/Down to move</span><span>Enter to open</span><span>Esc to close</span></div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
 </body>
 </html>
