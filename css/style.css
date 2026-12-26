@@ -263,7 +263,7 @@ code {
   gap: 64px;
   align-items: center;
 }
-.hero__title { margin-bottom: 20px; }
+.hero__title { margin-bottom: 20px; font-weight: 600; }
 .hero__title .accent { color: var(--green); }
 .hero__desc { font-size: 1.15rem; max-width: 520px; margin-bottom: 32px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
