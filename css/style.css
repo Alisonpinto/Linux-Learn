@@ -322,6 +322,10 @@ code {
 }
 
 /* ---------- Domain cards ---------- */
+#learn .section__header h2 {
+  margin-bottom: 0;
+  font-weight: 600;
+}
 .domain-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
