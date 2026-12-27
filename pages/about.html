@@ -11,94 +11,32 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <style>
-    .about-page h1,
-    .about-page h2,
-    .about-page h3 { font-weight: 500; }
-    .about-hero { padding: 76px 0 80px; border-bottom: 1px solid var(--border); }
-    .about-hero__content { max-width: 760px; }
-    .about-hero h1 { margin-bottom: 20px; font-size: clamp(2.4rem, 5vw, 3.75rem); }
-    .about-hero__lead { max-width: 700px; margin-bottom: 28px; font-size: clamp(1.05rem, 2vw, 1.2rem); }
-    .about-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .about-mission {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 64px;
-      align-items: start;
+    .about-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
-    .about-mission__statement { max-width: 430px; font-size: 1.1rem; }
-    .about-list { list-style: none; display: grid; gap: 16px; margin: 0; padding: 0; }
-    .about-list li { position: relative; padding-left: 22px; }
-    .about-list li::before {
-      position: absolute;
-      top: 0.72em;
-      left: 0;
-      width: 7px;
-      height: 7px;
-      border: 1px solid var(--green);
-      content: "";
+    .about-page .site-header,
+    .about-page .site-footer {
+      flex-shrink: 0;
     }
-    .about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .about-card {
-      min-width: 0;
-      padding: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: border-color var(--ease), transform var(--ease);
+    .about-page main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .about-card:hover { border-color: #53606d; transform: translateY(-2px); }
-    .about-card__index {
-      display: block;
-      margin-bottom: 22px;
-      color: var(--green);
-      font: 500 0.78rem/1.4 var(--font-mono);
-    }
-    .about-card h3 { margin-bottom: 9px; font-size: 1.05rem; }
-    .about-card p { margin: 0; font-size: 0.92rem; }
-    .about-card__note { display: block; margin-top: 12px; color: var(--text); font-size: 0.78rem; }
-    .about-audience { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .about-audience .about-card { padding: 20px; }
-    .about-audience .about-card__index { margin-bottom: 16px; }
-    .about-tech { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .about-tech .about-card { padding: 20px; }
-    .about-tech .about-card__index { margin-bottom: 16px; }
-    .about-tech h3 { font-family: var(--font-mono); font-size: 0.95rem; overflow-wrap: anywhere; }
-    .about-open {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr);
-      gap: 56px;
-      align-items: center;
-    }
-    .about-open__aside {
-      padding: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-    .about-open__aside p { margin: 0; }
-    .about-cta { padding: 76px 0; border-top: 1px solid var(--border); text-align: center; }
-    .about-cta__content { max-width: 680px; margin: 0 auto; }
-    .about-cta p { margin-bottom: 28px; }
-    .about-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .about-intro { padding: 72px 0 80px; }
+    .about-intro__content { max-width: 680px; }
+    .about-intro .crumbs { margin-bottom: 16px; }
+    .about-intro h1 { margin-bottom: 20px; }
+    .about-intro__text { font-size: 1.08rem; margin-bottom: 16px; }
+    .about-intro__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-    @media (max-width: 960px) {
-      .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-audience { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .about-tech { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .about-mission, .about-open { gap: 36px; }
-    }
     @media (max-width: 640px) {
-      .about-hero { padding: 48px 0 56px; }
-      .about-hero__actions .btn { flex: 1 1 100%; }
-      .about-mission, .about-open { grid-template-columns: 1fr; gap: 24px; }
-      .about-grid, .about-audience, .about-tech { grid-template-columns: 1fr; gap: 12px; }
-      .about-card, .about-audience .about-card, .about-tech .about-card { padding: 20px; }
-      .about-card__index, .about-audience .about-card__index, .about-tech .about-card__index { margin-bottom: 14px; }
-      .about-cta { padding: 60px 0; }
-      .about-cta__actions .btn { flex: 1 1 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .about-card { transition: none; }
+      .about-intro { padding: 48px 0 56px; }
+      .about-intro__actions .btn { flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -140,184 +78,25 @@
   </header>
 
   <main id="main">
-    <section class="about-hero" aria-labelledby="about-title">
+    <section class="about-intro" aria-labelledby="about-title">
       <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">About</span></li></ol>
-        </nav>
-        <div class="about-hero__content">
-          <span class="eyebrow">Open-source Linux education</span>
+        <div class="about-intro__content">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">About</span></li></ol>
+          </nav>
           <h1 id="about-title">About LinuxLearn</h1>
-          <p class="about-hero__lead">LinuxLearn is an open-source learning platform for people who want to understand Linux by doing. Follow structured lessons, learn from practical command examples, and build skills from the fundamentals toward system administration.</p>
-          <div class="about-hero__actions">
-            <a class="btn btn--primary" href="courses.html">Explore learning paths</a>
-            <a class="btn btn--ghost" href="https://github.com/Alisonpinto/Linux-Learn" target="_blank" rel="noopener">View the repository</a>
+          <p class="about-intro__text">LinuxLearn is an open-source learning platform designed to make Linux clear, practical, and accessible. You can explore Linux fundamentals, shell and command-line basics, file systems and permissions, users and security, system administration, and networking through structured learning paths and a searchable command reference.</p>
+          <p class="about-intro__text">Released under the MIT License and shaped by community feedback, LinuxLearn welcomes contributions of all kinds. Visit the repository to explore the project, or open an issue on GitHub to report bugs, suggest improvements, or contribute ideas.</p>
+          <div class="about-intro__actions">
+            <a class="btn btn--primary" href="https://github.com/Alisonpinto/Linux-Learn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub Repository
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/Alisonpinto/Linux-Learn/issues" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              GitHub Issues
+            </a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" aria-labelledby="mission-title">
-      <div class="container about-mission">
-        <div>
-          <span class="eyebrow">Why we are here</span>
-          <h2 id="mission-title">Our Mission</h2>
-          <p class="about-mission__statement">Make Linux education accessible, practical, and welcoming—so more people can confidently learn the systems and tools that power technology.</p>
-        </div>
-        <ul class="about-list">
-          <li>Make complex Linux concepts easier to understand, especially for beginners.</li>
-          <li>Offer structured resources that build knowledge step by step.</li>
-          <li>Connect explanations to real commands and practical examples.</li>
-          <li>Grow a community-driven platform where learners can share and improve knowledge.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="practical-title">
-      <div class="container">
-        <header class="section__header">
-          <span class="eyebrow">A clear path from concepts to commands</span>
-          <h2 id="practical-title">Learning Linux, the Practical Way</h2>
-          <p>Build understanding in manageable steps, then use examples and practice to make each concept stick.</p>
-        </header>
-        <div class="about-grid">
-          <article class="about-card">
-            <span class="about-card__index">01 / STRUCTURE</span>
-            <h3>Structured learning</h3>
-            <p>Courses are organised into topics and lessons, helping learners move from Linux fundamentals toward more advanced subjects.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">02 / EXAMPLES</span>
-            <h3>Practical examples</h3>
-            <p>Learn commands in context with explanations, syntax, and examples that show how they are used.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">03 / PROGRESSION</span>
-            <h3>Progressive learning</h3>
-            <p>Start with beginner material, then build toward administration, security, networking, and automation.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">04 / REFERENCE</span>
-            <h3>Command reference</h3>
-            <p>A command reference is part of the learning experience, with the dedicated reference page currently being developed.</p>
-            <span class="about-card__note">In development</span>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">05 / PRACTICE</span>
-            <h3>Hands-on practice</h3>
-            <p>Challenges are planned to help learners apply each concept; the practice section will grow as the project develops.</p>
-            <span class="about-card__note">In development</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" aria-labelledby="learners-title">
-      <div class="container">
-        <header class="section__header">
-          <span class="eyebrow">A place to start and grow</span>
-          <h2 id="learners-title">Built for Every Linux Learner</h2>
-          <p>LinuxLearn welcomes curious learners at different stages and with different goals.</p>
-        </header>
-        <div class="about-grid about-audience">
-          <article class="about-card">
-            <span class="about-card__index">01</span>
-            <h3>Beginners</h3>
-            <p>Get comfortable with Linux basics and the command line.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">02</span>
-            <h3>Students</h3>
-            <p>Build a stronger foundation in operating systems and Linux concepts.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">03</span>
-            <h3>Developers</h3>
-            <p>Use shell tools and Linux workflows with more confidence.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">04</span>
-            <h3>System administrators</h3>
-            <p>Explore the fundamentals of managing Linux systems and services.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">05</span>
-            <h3>Security &amp; DevOps enthusiasts</h3>
-            <p>Learn the Linux building blocks behind security and automation work.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="built-title">
-      <div class="container">
-        <header class="section__header">
-          <span class="eyebrow">Lightweight by design</span>
-          <h2 id="built-title">Built With</h2>
-          <p>LinuxLearn uses a small, browser-native toolset and static project data.</p>
-        </header>
-        <div class="about-grid about-tech">
-          <article class="about-card">
-            <span class="about-card__index">01 / STRUCTURE</span>
-            <h3>HTML5</h3>
-            <p>Semantic structure for the pages and learning experience.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">02 / PRESENTATION</span>
-            <h3>CSS3</h3>
-            <p>Custom styling, responsive layouts, and the shared design system.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">03 / INTERACTION</span>
-            <h3>JavaScript</h3>
-            <p>Client-side navigation, search, lessons, quizzes, and progress features.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">04 / CONTENT DATA</span>
-            <h3>JSON</h3>
-            <p>Structured course, chapter, quiz, and command data.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">05 / DOCUMENTATION</span>
-            <h3>Markdown</h3>
-            <p>Project documentation and contribution guidance.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">06 / COLLABORATION</span>
-            <h3>Git &amp; GitHub</h3>
-            <p>Version control, source hosting, issue tracking, and collaboration.</p>
-          </article>
-          <article class="about-card">
-            <span class="about-card__index">07 / DEPLOYMENT</span>
-            <h3>GitHub Pages</h3>
-            <p>Static hosting compatibility, with no backend or build step required.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" aria-labelledby="opensource-title">
-      <div class="container about-open">
-        <div>
-          <span class="eyebrow">Knowledge grows when it is shared</span>
-          <h2 id="opensource-title">Open Source. Open Learning.</h2>
-          <p>LinuxLearn is open source because learning resources should be accessible and improved together. Learners and developers can review the project, share knowledge, suggest changes, and contribute to its direction.</p>
-          <p>The project is distributed under the <a href="https://github.com/Alisonpinto/Linux-Learn/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p>
-        </div>
-        <aside class="about-open__aside">
-          <p>Open collaboration makes it possible to improve tutorials, clarify examples, fix issues, and create a more useful learning experience for everyone.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="about-cta" aria-labelledby="journey-title">
-      <div class="container about-cta__content">
-        <span class="eyebrow">Help make Linux easier to learn</span>
-        <h2 id="journey-title">Be Part of the Journey</h2>
-        <p>Explore the code, report an issue, suggest an improvement, or contribute a tutorial. Every thoughtful contribution helps LinuxLearn grow.</p>
-        <div class="about-cta__actions">
-          <a class="btn btn--primary" href="https://github.com/Alisonpinto/Linux-Learn" target="_blank" rel="noopener">View GitHub repository</a>
-          <a class="btn btn--ghost" href="../CONTRIBUTING.md">Read contribution guidelines</a>
         </div>
       </div>
     </section>
