@@ -439,6 +439,12 @@ code {
 .journey__step p { font-size: 0.82rem; margin: 0; }
 .journey-note { margin-top: 40px; font-size: 0.95rem; text-align: center; }
 
+#commands #commands-title,
+.section[aria-labelledby="why-title"] #why-title,
+.section[aria-labelledby="journey-title"] #journey-title {
+  font-weight: 600;
+}
+
 /* ---------- CTA ---------- */
 .cta {
   text-align: center;
