@@ -321,6 +321,72 @@ code {
   html { scroll-behavior: auto; }
 }
 
+.terminal--interactive {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  font-size: 0.94rem;
+}
+.terminal--interactive .terminal__bar {
+  justify-content: space-between;
+}
+.terminal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.terminal__btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--term-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease);
+}
+.terminal__btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+.terminal--interactive .terminal__body {
+  min-height: 460px;
+  max-height: 600px;
+  height: 500px;
+  padding: 22px 24px 26px;
+  overflow-y: auto;
+  cursor: text;
+}
+.terminal--interactive .terminal__line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.terminal__err { color: #F85149; }
+.terminal__input-line {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 2px;
+}
+.terminal__input-prefix {
+  flex-shrink: 0;
+  white-space: pre;
+}
+.terminal__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--term-text);
+  font: inherit;
+  line-height: inherit;
+  padding: 0;
+  caret-color: var(--green);
+}
+
 /* ---------- Domain cards ---------- */
 #learn .section__header h2 {
   margin-bottom: 0;

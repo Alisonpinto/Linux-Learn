@@ -116,21 +116,31 @@
       </div>
     </section>
 
-    <!-- Popular commands -->
-    <section class="section" id="commands" aria-labelledby="commands-title">
+    <!-- Interactive terminal -->
+    <section class="section" id="practice" aria-labelledby="practice-title">
       <div class="container">
         <header class="section__header">
-          <h2 id="commands-title">Master the Commands That Power Linux.</h2>
-          <p>The everyday tools you will use on any Linux system, with a short description and a real example for each.</p>
+          <h2 id="practice-title">Try Linux Right Here</h2>
+          <p>Practice real commands in a safe, browser-based virtual filesystem. Type <code>help</code> to get started.</p>
         </header>
 
-        <div class="command-grid" id="command-grid"></div>
-
-        <div class="commands-cta">
-          <a class="btn btn--ghost" href="pages/commands.html">
-            Explore All Commands
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+        <div class="terminal terminal--interactive" id="interactive-terminal">
+          <div class="terminal__bar">
+            <div class="terminal__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="terminal__title" data-term-title>learner@linuxlearn: ~</div>
+            <div class="terminal__actions">
+              <button class="terminal__btn" type="button" data-term-clear>Clear</button>
+              <button class="terminal__btn" type="button" data-term-reset>Reset</button>
+            </div>
+          </div>
+          <div class="terminal__body" data-term-body>
+            <div class="terminal__output" data-term-output aria-live="polite"></div>
+            <div class="terminal__input-line">
+              <span class="terminal__input-prefix"><span class="terminal__prompt">learner@linuxlearn</span>:<span class="terminal__path" data-term-path>~</span>$ </span>
+              <label class="sr-only" for="terminal-cmd-input">Terminal command input</label>
+              <input class="terminal__input" id="terminal-cmd-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-term-input>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -267,6 +277,7 @@
   <script src="js/data.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/search.js"></script>
+  <script src="js/terminal.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
