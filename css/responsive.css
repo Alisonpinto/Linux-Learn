@@ -57,6 +57,7 @@
   .hero__actions .btn { flex: 1 1 100%; }
   .hero__meta { gap: 18px; }
   .terminal__body { min-height: 0; padding: 14px 14px 18px; font-size: 0.8rem; }
+  .terminal--interactive .terminal__body { min-height: 320px; max-height: 420px; height: 360px; padding: 16px 16px 20px; }
   .terminal__title { font-size: 0.7rem; }
 
   .domain-grid { grid-template-columns: 1fr; gap: 14px; }
