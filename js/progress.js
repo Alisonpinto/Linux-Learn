@@ -1,10 +1,10 @@
-/* Progress tracking in localStorage for completed lessons and quiz scores. */
+/* Progress tracking in localStorage for completed chapters and quiz scores. */
 (function () {
   const STORAGE_KEY = 'linuxlearn_progress';
 
   const defaultState = () => ({
-    lessons: {},
-    quizzes: {},
+    completedChapters: [],
+    quizScores: {},
   });
 
   const getProgress = () => {
@@ -13,8 +13,8 @@
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       return {
-        lessons: parsed && typeof parsed.lessons === 'object' ? parsed.lessons : {},
-        quizzes: parsed && typeof parsed.quizzes === 'object' ? parsed.quizzes : {},
+        completedChapters: Array.isArray(parsed && parsed.completedChapters) ? parsed.completedChapters : [],
+        quizScores: parsed && typeof parsed.quizScores === 'object' && parsed.quizScores !== null ? parsed.quizScores : {},
       };
     } catch {
       return defaultState();
@@ -29,78 +29,66 @@
     }
   };
 
-  const markLessonComplete = (lessonId) => {
-    if (!lessonId) return getProgress();
+  const isChapterComplete = (chapterId) => {
+    if (!chapterId) return false;
+    return getProgress().completedChapters.includes(String(chapterId));
+  };
+
+  const markChapterComplete = (chapterId) => {
+    if (!chapterId) return getProgress();
+    const id = String(chapterId);
     const state = getProgress();
-    state.lessons[String(lessonId)] = true;
-    saveState(state);
-    updateUI();
+    if (!state.completedChapters.includes(id)) {
+      state.completedChapters.push(id);
+      saveState(state);
+    }
     return state;
   };
 
-  const isLessonComplete = (lessonId) => {
-    if (!lessonId) return false;
+  const toggleChapterComplete = (chapterId) => {
+    if (!chapterId) return getProgress();
+    const id = String(chapterId);
     const state = getProgress();
-    return Boolean(state.lessons[String(lessonId)]);
+    const idx = state.completedChapters.indexOf(id);
+    if (idx === -1) {
+      state.completedChapters.push(id);
+    } else {
+      state.completedChapters.splice(idx, 1);
+    }
+    saveState(state);
+    return state;
   };
 
   const saveQuizScore = (quizId, score, total) => {
     if (!quizId) return getProgress();
     const state = getProgress();
-    state.quizzes[String(quizId)] = {
+    state.quizScores[String(quizId)] = {
       score: Number(score) || 0,
       total: Number(total) || 0,
       updatedAt: new Date().toISOString(),
     };
     saveState(state);
-    updateUI();
     return state;
+  };
+
+  const getQuizScore = (quizId) => {
+    if (!quizId) return null;
+    return getProgress().quizScores[String(quizId)] || null;
   };
 
   const resetProgress = () => {
     const empty = defaultState();
     saveState(empty);
-    updateUI();
     return empty;
   };
 
-  const updateUI = () => {
-    const state = getProgress();
-    const completedCount = Object.keys(state.lessons).filter((id) => state.lessons[id]).length;
-
-    document.querySelectorAll('[data-progress-count]').forEach((el) => {
-      el.textContent = String(completedCount);
-    });
-
-    document.querySelectorAll('[data-progress-bar]').forEach((bar) => {
-      const total = Number(bar.getAttribute('data-progress-total')) || 0;
-      const pct = total > 0 ? Math.min(100, Math.round((completedCount / total) * 100)) : 0;
-      bar.style.width = pct + '%';
-      bar.setAttribute('aria-valuenow', String(pct));
-    });
-
-    document.querySelectorAll('[data-lesson-badge]').forEach((badge) => {
-      const id = badge.getAttribute('data-lesson-badge');
-      const done = isLessonComplete(id);
-      badge.classList.toggle('is-complete', done);
-      if (badge.hasAttribute('data-complete-text') && done) {
-        badge.textContent = badge.getAttribute('data-complete-text');
-      }
-    });
-  };
-
-  window.LINUXLEARN_PROGRESS = {
-    markLessonComplete,
-    isLessonComplete,
-    saveQuizScore,
+  window.LinuxProgress = {
     getProgress,
+    isChapterComplete,
+    markChapterComplete,
+    toggleChapterComplete,
+    saveQuizScore,
+    getQuizScore,
     resetProgress,
-    updateUI,
   };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateUI);
-  } else {
-    updateUI();
-  }
 })();

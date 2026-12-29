@@ -1,15 +1,17 @@
 /* Interactive browser-based Linux terminal simulator. */
 (function () {
-  const rootEl = document.getElementById('interactive-terminal');
-  if (!rootEl) return;
+  function initTerminal(rootEl) {
+    if (!rootEl || rootEl.dataset.termInitialized === 'true') return null;
+    rootEl.dataset.termInitialized = 'true';
 
-  const bodyEl = rootEl.querySelector('[data-term-body]');
-  const outputEl = rootEl.querySelector('[data-term-output]');
-  const inputEl = rootEl.querySelector('[data-term-input]');
-  const promptPathEl = rootEl.querySelector('[data-term-path]');
-  const titleEl = rootEl.querySelector('[data-term-title]');
-  const clearBtn = rootEl.querySelector('[data-term-clear]');
-  const resetBtn = rootEl.querySelector('[data-term-reset]');
+    const bodyEl = rootEl.querySelector('[data-term-body]');
+    const outputEl = rootEl.querySelector('[data-term-output]');
+    const inputEl = rootEl.querySelector('[data-term-input]');
+    const promptPathEl = rootEl.querySelector('[data-term-path]');
+    const titleEl = rootEl.querySelector('[data-term-title]');
+    const clearBtn = rootEl.querySelector('[data-term-clear]');
+    const resetBtn = rootEl.querySelector('[data-term-reset]');
+    if (!bodyEl || !outputEl || !inputEl || !promptPathEl) return null;
 
   const HOME = '/home/learner';
   const USER = 'learner';
@@ -390,4 +392,38 @@
 
   updatePrompt();
   appendWelcome();
+
+  const instance = {
+    runCommand: (cmd) => {
+      runCommand(cmd);
+      inputEl.focus();
+    },
+    focus: () => inputEl.focus(),
+  };
+  rootEl._linuxTerminal = instance;
+  return instance;
+}
+
+  const initAll = () => {
+    const targets = new Set(document.querySelectorAll('[data-terminal]'));
+    const homeTerm = document.getElementById('interactive-terminal');
+    if (homeTerm) targets.add(homeTerm);
+    targets.forEach((el) => initTerminal(el));
+  };
+
+  window.LinuxTerminal = {
+    init: initTerminal,
+    runCommand: (targetEl, cmd) => {
+      const el = typeof targetEl === 'string' ? document.querySelector(targetEl) : targetEl;
+      if (!el) return;
+      const inst = el._linuxTerminal || initTerminal(el);
+      if (inst) inst.runCommand(cmd);
+    },
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
 })();

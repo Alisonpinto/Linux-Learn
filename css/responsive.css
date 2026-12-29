@@ -39,6 +39,31 @@
   .nav__github-desktop { display: none; }
   .nav__search-desktop { display: none; }
   .nav__panel .nav__github-mobile { display: inline-flex; }
+
+  /* Courses drawer */
+  .courses-topbar__inner,
+  .courses-layout { padding-inline: 16px; }
+  .courses-topics-btn { display: inline-flex; }
+  .courses-layout { grid-template-columns: 1fr; }
+  .courses-sidebar {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    max-height: none;
+    z-index: 98;
+    border-radius: 0;
+    transform: translateX(-100%);
+    transition: transform var(--ease);
+  }
+  .courses-sidebar.is-open { transform: translateX(0); }
+  .courses-backdrop {
+    position: fixed;
+    inset: var(--nav-h) 0 0 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 97;
+  }
 }
 
 @media (min-width: 961px) {
