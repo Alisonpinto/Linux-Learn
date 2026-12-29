@@ -41,14 +41,34 @@
   </header>
 
   <main id="main">
-    <section class="course-hero">
-      <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Courses</span></li></ol></nav>
-        <h1>Structured Linux courses</h1>
-        <p class="lead">Six learning domains, from Linux fundamentals to networking and automation. Pick a domain on the homepage to view its overview.</p>
-        <div class="notice">This section is planned and not yet built. It will appear here in a future update.</div>
+    <section class="courses-topbar">
+      <div class="container courses-topbar__inner">
+        <div class="courses-filters" role="group" aria-label="Filter chapters by difficulty">
+          <button class="btn btn--sm btn--ghost is-active" type="button" data-difficulty-filter="All">All</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-difficulty-filter="Beginner">Beginner</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-difficulty-filter="Intermediate">Intermediate</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-difficulty-filter="Advanced">Advanced</button>
+        </div>
+
+        <div class="courses-progress">
+          <div class="courses-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="courses-progress__fill" data-progress-bar></div>
+          </div>
+          <span class="courses-progress__text" data-progress-text>0 / 18 chapters completed (0%)</span>
+        </div>
+
+        <button class="btn btn--ghost btn--sm courses-topics-btn" type="button" data-sidebar-toggle aria-expanded="false" aria-controls="courses-sidebar">
+          Topics
+        </button>
       </div>
     </section>
+
+    <div class="courses-backdrop" data-sidebar-backdrop hidden></div>
+
+    <div class="container courses-layout">
+      <aside class="courses-sidebar" id="courses-sidebar" aria-label="Course curriculum"></aside>
+      <article class="lesson-pane" id="lesson-pane"></article>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -74,5 +94,9 @@
   <script src="../js/data.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/terminal.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/lessons.js"></script>
 </body>
 </html>
