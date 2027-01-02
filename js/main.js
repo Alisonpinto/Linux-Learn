@@ -23,11 +23,21 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[ch]));
 
+  const COURSE_CHAPTERS = {
+    'linux-fundamentals': 'linux-intro',
+    'command-line-shell': 'shell-navigation',
+    'file-system-storage': 'fs-hierarchy',
+    'users-groups-security': 'users-and-groups',
+    'system-administration': 'managing-processes',
+    'networking-automation': 'network-interfaces',
+  };
+
   if (domainGrid) {
     domainGrid.innerHTML = data.courses.map((course) => {
       const level = course.difficulty.toLowerCase();
+      const chapterHash = COURSE_CHAPTERS[course.id] ? '#' + COURSE_CHAPTERS[course.id] : '';
       return (
-        '<a class="card reveal" href="pages/course.html?id=' + course.id + '">' +
+        '<a class="card reveal" href="pages/courses.html' + chapterHash + '">' +
           '<span class="card__icon">' + svg(ICONS[course.icon] || '', 22) + '</span>' +
           '<h3 class="card__title">' + escapeHtml(course.title) + '</h3>' +
           '<p class="card__desc">' + escapeHtml(course.description) + '</p>' +
