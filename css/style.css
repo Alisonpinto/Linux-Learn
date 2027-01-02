@@ -356,12 +356,17 @@ code {
   max-height: 600px;
   height: 500px;
   padding: 22px 24px 26px;
+  overflow-x: auto;
   overflow-y: auto;
   cursor: text;
 }
 .terminal--interactive .terminal__line {
   white-space: pre-wrap;
   word-break: break-word;
+}
+.terminal--interactive .terminal__line--pre {
+  white-space: pre;
+  word-break: normal;
 }
 .terminal__err { color: #F85149; }
 .terminal__input-line {
