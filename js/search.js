@@ -9,6 +9,15 @@
   const inPages = !window.location.pathname.endsWith('index.html') && !window.location.pathname.endsWith('/');
   const base = inPages ? '../' : '';
 
+  const COURSE_CHAPTERS = {
+    'linux-fundamentals': 'linux-intro',
+    'command-line-shell': 'shell-navigation',
+    'file-system-storage': 'fs-hierarchy',
+    'users-groups-security': 'users-and-groups',
+    'system-administration': 'managing-processes',
+    'networking-automation': 'network-interfaces',
+  };
+
   const index = [
     ...data.commands.map((c) => ({
       type: 'Command',
@@ -21,7 +30,7 @@
       type: 'Course',
       title: c.title,
       desc: c.difficulty,
-      href: base + 'pages/course.html?id=' + c.id,
+      href: base + 'pages/courses.html' + (COURSE_CHAPTERS[c.id] ? '#' + COURSE_CHAPTERS[c.id] : ''),
       haystack: (c.title + ' ' + c.description + ' ' + c.difficulty).toLowerCase(),
     })),
   ];
